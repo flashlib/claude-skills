@@ -107,6 +107,30 @@ skill-name/
     └── ...
 ```
 
+### SKILL.md Frontmatter
+
+Each skill's `SKILL.md` can include YAML frontmatter to configure behavior:
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `name` | Yes | Skill identifier (kebab-case) |
+| `description` | Yes | When to trigger (used by Claude for auto-invocation) |
+| `user-invocable` | No | Show in `/` menu (default: true) |
+| `disable-model-invocation` | No | Prevent auto-triggering (default: false) |
+| `allowed-tools` | No | Tools available without permission prompts |
+
+**Example:**
+
+```yaml
+---
+name: my-skill
+description: Helpful when you need to do X
+user-invocable: true
+disable-model-invocation: false
+allowed-tools: [read, write, exec]
+---
+```
+
 ## Dependencies
 
 Skills may require additional tools depending on which ones you install:
